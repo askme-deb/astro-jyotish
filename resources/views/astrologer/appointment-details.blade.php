@@ -1135,8 +1135,9 @@
 
 @php
 // Video call state and meeting ID setup (ensure this is at the top of the file)
-$videoCallStarted = session('video_call_started') || ($appointment['video_call_started'] ?? false);
-$meetingId = 'astro-' . $appointment['id'];
+$appointmentId = data_get($appointment, 'id');
+$videoCallStarted = session('video_call_started') || (bool) data_get($appointment, 'video_call_started', false);
+$meetingId = $appointmentId ? 'astro-' . $appointmentId : null;
 @endphp
 
 <!-- <div class="mb-3">

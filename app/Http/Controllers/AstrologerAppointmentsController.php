@@ -58,7 +58,11 @@ class AstrologerAppointmentsController extends Controller
         $appointment = collect($appointments)->firstWhere('id', $id);
         $astrologer = is_array($response['astrologer'] ?? null) ? $response['astrologer'] : null;
 
-        if (is_array($appointment) && $astrologer !== null) {
+        if (!is_array($appointment)) {
+            return redirect()->route('astrologer.appointments')->with('error', 'Appointment not found.');
+        }
+
+        if ($astrologer !== null) {
             $appointment['astrologer'] = $appointment['astrologer'] ?? $astrologer;
             $appointment['astrologer_id'] = $appointment['astrologer_id'] ?? ($astrologer['id'] ?? null);
         }
