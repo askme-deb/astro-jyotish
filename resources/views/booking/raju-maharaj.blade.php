@@ -1673,7 +1673,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             key: orderResponse.data.key || 'rzp_test_SiqSg6q5zDhTNk',
                             amount: orderResponse.data.amount,
                             currency: orderResponse.data.currency,
-                            name: 'Astro Jyotish',
+                            name: 'Astrologer Raju Maharaj',
                             description: 'Consultation Booking',
                             order_id: orderResponse.data.razorpay_order_id,
                             prefill: {
