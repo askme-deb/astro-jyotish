@@ -1331,7 +1331,7 @@ document.addEventListener('DOMContentLoaded', function () {
         currentStep = index;
         clearErrors();
         updateSelectableStates();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+       // window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function getModeLabel() {
