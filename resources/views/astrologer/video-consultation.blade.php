@@ -236,7 +236,7 @@
         </div>
     </div>
 </div>
-<script src="https://sdk.videosdk.live/rtc-js-prebuilt/0.3.34/rtc-js-prebuilt.js"></script>
+<script src="https://sdk.videosdk.live/rtc-js-prebuilt/0.3.43/rtc-js-prebuilt.js"></script>
 <script id="video-consultation-page-data" type="application/json">{!! json_encode($videoConsultationPageData, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
 <script>
 function showToast(message) {
@@ -983,11 +983,25 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         meetingInitialized = true;
         joinConsultationBtn.style.display = 'none';
+        root.style.display = '';
+
+        if (typeof window.VideoSDKMeeting !== 'function') {
+            meetingInitialized = false;
+            startTriggeredByJoin = false;
+            setButtonLoading(joinConsultationBtn, false);
+            joinConsultationBtn.style.display = '';
+            root.innerHTML = '<div class="alert alert-danger m-4">Video meeting SDK is not loaded. Please refresh the page and try again.</div>';
+            return;
+        }
 
         try {
             const apiKey = pageData.apiKey;
             const meetingId = pageData.meetingId;
             const name = pageData.participantName;
+
+            if (!apiKey || !meetingId) {
+                throw new Error('Missing video meeting configuration.');
+            }
 
             new window.VideoSDKMeeting().init({
                 name: name,
@@ -1174,10 +1188,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    if (typeof window.VideoSDKMeeting !== 'function') {
-        root.innerHTML = '<div class="alert alert-danger m-4">VideoSDKMeeting is not loaded. Please check your internet connection or try a different network.</div>';
-        return;
-    }
 });
 </script>
 @endsection

@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if(footer) footer.style.display = 'none';
 });
 </script>
-<script src="https://sdk.videosdk.live/rtc-js-prebuilt/0.3.34/rtc-js-prebuilt.js"></script>
+<script src="https://sdk.videosdk.live/rtc-js-prebuilt/0.3.43/rtc-js-prebuilt.js"></script>
 <script id="customer-video-consultation-page-data" type="application/json">{!! json_encode($customerVideoConsultationPageData, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
