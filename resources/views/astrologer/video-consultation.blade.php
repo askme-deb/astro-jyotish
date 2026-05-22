@@ -236,7 +236,7 @@
         </div>
     </div>
 </div>
-<script src="https://sdk.videosdk.live/rtc-js-prebuilt/0.3.42/rtc-js-prebuilt.js"></script>
+<script src="https://sdk.videosdk.live/rtc-js-prebuilt/0.3.34/rtc-js-prebuilt.js"></script>
 <script id="video-consultation-page-data" type="application/json">{!! json_encode($videoConsultationPageData, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
 <script>
 function showToast(message) {
@@ -977,88 +977,51 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-   function initMeeting() {
-    if (meetingInitialized) {
-        return;
-    }
-
-    meetingInitialized = true;
-    joinConsultationBtn.style.display = 'none';
-
-    try {
-        const apiKey = pageData.apiKey;
-        const meetingId = pageData.meetingId;
-        const name = pageData.participantName;
-
-        if (typeof VideoSDKMeeting !== "function") {
-            throw new Error("VideoSDK SDK failed to load.");
+    function initMeeting() {
+        if (meetingInitialized) {
+            return;
         }
+        meetingInitialized = true;
+        joinConsultationBtn.style.display = 'none';
 
-        const meeting = new VideoSDKMeeting();
+        try {
+            const apiKey = pageData.apiKey;
+            const meetingId = pageData.meetingId;
+            const name = pageData.participantName;
 
-        meeting.init({
-            name: name,
-            meetingId: meetingId,
-            apiKey: apiKey,
+            new window.VideoSDKMeeting().init({
+                name: name,
+                meetingId: meetingId,
+                apiKey: apiKey,
+                containerId: 'astrologer-videosdk-meeting-root',
+                micEnabled: true,
+                webcamEnabled: true,
+                participantCanToggleSelfWebcam: true,
+                participantCanToggleSelfMic: true,
+                chatEnabled: true,
+                screenShareEnabled: true,
+                joinScreen: {
+                    visible: false,
+                    title: 'Join Consultation',
+                    meetingUrl: window.location.href
+                },
+                joinWithoutUserInteraction: true,
+                participantCanLeave: true,
+                participantCanEndMeeting: true,
+                redirectOnLeave: leaveRedirectUrl,
+                notificationSoundEnabled: true,
+                layout: 'GRID'
+            });
 
-            containerId: "astrologer-videosdk-meeting-root",
-
-            micEnabled: true,
-            webcamEnabled: true,
-
-            participantCanToggleSelfWebcam: true,
-            participantCanToggleSelfMic: true,
-
-            chatEnabled: true,
-            screenShareEnabled: true,
-
-            participantCanLeave: true,
-            participantCanEndMeeting: true,
-
-            redirectOnLeave: leaveRedirectUrl,
-
-            notificationSoundEnabled: true,
-
-            layout: {
-                type: "GRID"
-            },
-
-            permissions: {
-                pin: true,
-                toggleParticipantMic: true,
-                toggleParticipantWebcam: true,
-                removeParticipant: true
-            },
-
-            joinScreen: {
-                visible: false
-            }
-        });
-
-        updateSessionUI(currentStatus);
-
-    } catch (e) {
-
-        meetingInitialized = false;
-        startTriggeredByJoin = false;
-
-        setButtonLoading(
-            joinConsultationBtn,
-            false
-        );
-
-        joinConsultationBtn.style.display = '';
-
-        root.innerHTML = `
-            <div class="alert alert-danger m-4">
-                Failed to initialize video meeting:
-                ${e.message}
-            </div>
-        `;
-
-        console.error("VideoSDK Error:", e);
+            updateSessionUI(currentStatus);
+        } catch (e) {
+            meetingInitialized = false;
+            startTriggeredByJoin = false;
+            setButtonLoading(joinConsultationBtn, false);
+            joinConsultationBtn.style.display = '';
+            root.innerHTML = '<div class="alert alert-danger m-4">Failed to initialize video meeting: ' + e.message + '</div>';
+        }
     }
-}
 
     function triggerStartFromJoin() {
         if (startTriggeredByJoin || currentStatus === 'completed') {
