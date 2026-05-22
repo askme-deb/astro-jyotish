@@ -29,7 +29,7 @@
             data_get($appointment, 'astrologer.id'),
             data_get($appointment, 'assigned_astrologer_id'),
         ], static fn ($value) => is_numeric($value) && (int) $value > 0))),
-        'leaveRedirectUrl' => route('astrologer.appointment.details', ['id' => $appointment['id']]),
+        'leaveRedirectUrl' => route('astrologer.appointment.leaveVideo', ['id' => $appointment['id']]),
         'appointmentDetailsUrl' => route('astrologer.appointment.details', ['id' => $appointment['id']]),
         'addSuggestedProductUrl' => route('astrologer.appointment.addSuggestedProduct', ['id' => $appointment['id']]),
         'apiKey' => config('services.videosdk.api_key'),
@@ -264,6 +264,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let hasHealthySocket = false;
     let bookingChannelSubscribed = false;
     let bookingSnapshotRequested = false;
+    let sessionCloseInProgress = false;
     const endedAfterLeave = pageData.endedAfterLeave;
     let meetingStartedAtValue = pageData.meetingStartedAt || null;
 
@@ -977,6 +978,27 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    function closeSession() {
+        if (sessionCloseInProgress || currentStatus === 'completed') {
+            return;
+        }
+
+        sessionCloseInProgress = true;
+        setButtonLoading(endBtn, true, '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Ending');
+
+        postSession(
+            `/astrologer/appointments/${bookingId}/ajax-end-video-session`,
+            function() {
+                sessionCloseInProgress = false;
+                renderCompletedState('Video consultation ended successfully.');
+            },
+            function() {
+                sessionCloseInProgress = false;
+                setButtonLoading(endBtn, false);
+            }
+        );
+    }
+
     function initMeeting() {
         if (meetingInitialized) {
             return;
@@ -1099,9 +1121,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (endBtn) {
         endBtn.addEventListener('click', function() {
-            postSession(`/astrologer/appointments/${bookingId}/ajax-end-video-session`, function() {
-                renderCompletedState('Video consultation ended successfully.');
-            });
+            closeSession();
         });
     }
 
