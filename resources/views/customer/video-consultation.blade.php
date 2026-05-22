@@ -600,7 +600,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     meetingUrl: window.location.href
                 },
                 joinWithoutUserInteraction: true,
-                participantCanLeave: true,
+                participantCanLeave: false,
                 participantCanEndMeeting: false,
                 redirectOnLeave: window.location.href,
                 notificationSoundEnabled: true,
