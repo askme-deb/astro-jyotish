@@ -251,12 +251,12 @@
                                                 </a>
                                             </div>
                                             <div class="d-flex flex-wrap gap-2">
-                                                <button class="btn btn-outline-theme-danger btn-sm" disabled>
+                                                {{-- <button class="btn btn-outline-theme-danger btn-sm" disabled>
                                                     <i class="bi bi-trash"></i>Cancel
-                                                </button>
-                                                <button class="btn btn-outline-theme-success btn-sm" disabled>
+                                                </button> --}}
+                                                <a href="{{ route('booking.invoice.download', ['id' => $booking['id']]) }}" id="booking-download-invoice-btn" class="btn btn-outline-theme-success btn-sm" >
                                                     <i class="bi bi-receipt"></i> Invoice
-                                                </button>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
@@ -275,13 +275,16 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const pageDataEl = document.getElementById('my-bookings-page-data');
-
+     const invoiceBtn = document.getElementById('booking-download-invoice-btn');
     if (!pageDataEl) {
         return;
     }
 
+    attachDownloadHandler(invoiceBtn, '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Preparing Invoice');
+
     const pageData = JSON.parse(pageDataEl.textContent || '{}');
     const bookingIds = Array.isArray(pageData.bookingIds) ? pageData.bookingIds : [];
+
 
     function formatStatus(status) {
         return String(status || 'pending')
