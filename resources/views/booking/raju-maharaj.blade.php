@@ -1693,6 +1693,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                     headers: buildHeaders(),
                                     body: JSON.stringify({
                                         booking_id: bookingId,
+                                        amount: orderResponse.data.amount,
                                         razorpay_order_id: response.razorpay_order_id,
                                         razorpay_payment_id: response.razorpay_payment_id,
                                         razorpay_signature: response.razorpay_signature
