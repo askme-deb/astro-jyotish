@@ -1042,8 +1042,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     meetingUrl: window.location.href
                 },
                 joinWithoutUserInteraction: true,
-                participantCanLeave: true,
-                participantCanEndMeeting: true,
+                participantCanLeave: false,
+                participantCanEndMeeting: false,
                 redirectOnLeave: leaveRedirectUrl,
                 notificationSoundEnabled: true,
                 layout: 'GRID'
