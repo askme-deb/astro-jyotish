@@ -84,7 +84,7 @@
                         <div id="stepper-debug" style="display:none; margin-bottom:10px;" class="alert alert-info"></div>
                         <form id="consultation-booking-form">
                             <!-- Step 1 -->
-                            <div class="form-section">
+                            <div class="form-section" style="border:none !important;box-shadow:none !important;">
                                 <h4>Personal Information</h4>
 
                                 <div class="mb-3">
