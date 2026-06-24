@@ -106,7 +106,7 @@
                             </div>
 
                             <!-- Step 2 -->
-                            <div class="form-section">
+                            <div class="form-section" style="border:none !important;box-shadow:none !important;">
                                 <h4>Birth Details</h4>
 
                                 <div class="mb-3">
@@ -129,7 +129,7 @@
                             </div>
 
                             <!-- Step 3 -->
-                            <div class="form-section">
+                            <div class="form-section" style="border:none !important;box-shadow:none !important;">
                                 <h4>Consultation</h4>
 
 
@@ -210,7 +210,7 @@
 
 
                             <!-- Step 4 -->
-                            <div class="form-section">
+                            <div class="form-section" style="border:none !important;box-shadow:none !important;">
                                 <h4>Payment</h4>
 
                                 <div class="mb-3">
@@ -238,7 +238,7 @@
                             </div>
 
                             <!-- Step 5 -->
-                            <div class="form-section">
+                            <div class="form-section" style="border:none !important;box-shadow:none !important;">
                                 <h4>Terms & Conditions</h4>
 
                                 <div class="mb-3" style="max-height:150px; overflow:auto; background:white; color:black; padding:10px; border-radius:10px;">
